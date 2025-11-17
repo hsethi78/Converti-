@@ -1,0 +1,32 @@
+/**
+ * API Route Handler: Converts USD to Algerian Dinar (DZD).
+ * Access this via /api/convert?usd=100
+ * @param {import('next').NextApiRequest} req 
+ * @param {import('next').NextApiResponse} res
+ */
+export default function handler(req, res) {
+  // 1. Define the fixed exchange rate (1 USD = 230 DZD)
+  const EXCHANGE_RATE = 230; 
+
+  // 2. Extract the USD amount from the query parameters and convert it to a number
+  const usdAmount = Number(req.query.usd); 
+
+  // Basic validation to check if the input is a valid positive number
+  if (isNaN(usdAmount) || usdAmount <= 0) {
+    return res.status(400).json({ 
+      error: "Invalid USD amount provided. Please use a positive number.",
+      example: "/api/convert?usd=10"
+    });
+  }
+
+  // 3. Perform the conversion calculation
+  const dzdResult = usdAmount * EXCHANGE_RATE;
+
+  // 4. Send the successful response (Status 200) with the result
+  res.status(200).json({ 
+    usd: usdAmount,
+    rate: EXCHANGE_RATE,
+    dzd: dzdResult
+  })
+
+
